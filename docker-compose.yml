@@ -1,4 +1,4 @@
-name: jusnity-action-tag-pinning-lab
+name: jusnity-action-tag-pinning-lab-main
 
 x-service: &service
   cap_drop: [ALL]

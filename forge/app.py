@@ -2,6 +2,7 @@
 
 - コミットは中身から計算した ID（SHA-1）で保存し、あとから書き換えられない。
 - タグとブランチは、書き込み用のトークンがあれば別のコミットへ付け替えられる（可変の参照）。
+- コミット ID と同じ形（16進40桁）の名前は、タグにもブランチにも付けられない（ID での参照を名前で乗っ取らせない）。
 - フォークは元のリポジトリとコミットの保管場所を共有する。フォークにだけあるコミットも、元のリポジトリの名前と
   コミット ID の組で読めてしまう（どのブランチにも含まれないことは contains で分かる）。
 """
@@ -17,7 +18,7 @@ from httpkit import HttpError, env_token, serve
 
 TOKEN = env_token("LAB_FORGE_TOKEN")
 SEED = json.loads(pathlib.Path(__file__).with_name("seed.json").read_text(encoding="utf-8"))
-FULL_SHA = re.compile(r"[0-9a-f]{40}")
+ID_LIKE = re.compile(r"[0-9a-fA-F]{40}")
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
 LOCK = threading.RLock()
 
@@ -97,6 +98,8 @@ def post_commit(req):
         raise HttpError(400, "invalid_files")
     if not isinstance(message, str) or (branch is not None and (not isinstance(branch, str) or not NAME.fullmatch(branch))):
         raise HttpError(400, "invalid_commit")
+    if branch is not None and ID_LIKE.fullmatch(branch):
+        raise HttpError(400, "invalid_branch_name")
     with LOCK:
         _, repo = repo_of(req)
         parent = repo["branches"].get(branch or "main")
@@ -111,7 +114,7 @@ def put_tag(req):
     """タグの付け替え（force-push に当たる操作）。盗まれた書き込みの資格情報で行われる状況を表す。"""
     req.require(TOKEN)
     tag, sha = req.params["tag"], req.body.get("sha")
-    if not NAME.fullmatch(tag) or FULL_SHA.fullmatch(tag):
+    if not NAME.fullmatch(tag) or ID_LIKE.fullmatch(tag):
         raise HttpError(400, "invalid_tag_name")
     with LOCK:
         _, repo = repo_of(req)
