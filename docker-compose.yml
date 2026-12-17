@@ -1,0 +1,56 @@
+name: jusnity-action-tag-pinning-lab
+
+x-service: &service
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [labnet]
+  healthcheck:
+    test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=2)"]
+    interval: 2s
+    timeout: 3s
+    retries: 20
+
+services:
+  # 模擬の Git サーバー（外部環境）。アクションのリポジトリとタグを持つ
+  forge:
+    <<: *service
+    build: { context: ., dockerfile: forge/Dockerfile }
+    environment:
+      LAB_FORGE_TOKEN: ${LAB_FORGE_TOKEN:-demo-forge-token-change-me}
+    ports:
+      - "127.0.0.1:${LAB_FORGE_PORT:-48082}:8000"
+
+  # 模擬のイメージレジストリ（外部環境）
+  registry:
+    <<: *service
+    build: { context: ., dockerfile: registry/Dockerfile }
+    environment:
+      LAB_REGISTRY_TOKEN: ${LAB_REGISTRY_TOKEN:-demo-registry-token-change-me}
+    ports:
+      - "127.0.0.1:${LAB_REGISTRY_PORT:-48083}:8000"
+
+  # トークンの発行・失効と、CI の秘密を扱う保管庫
+  vault:
+    <<: *service
+    build: { context: ., dockerfile: vault/Dockerfile }
+    environment:
+      LAB_VAULT_ADMIN_TOKEN: ${LAB_VAULT_ADMIN_TOKEN:-demo-vault-admin-token-change-me}
+    ports:
+      - "127.0.0.1:${LAB_VAULT_PORT:-48081}:8000"
+
+  # CI の実行役
+  runner:
+    <<: *service
+    build: { context: ., dockerfile: runner/Dockerfile }
+    environment:
+      LAB_CI_TOKEN: ${LAB_CI_TOKEN:-demo-ci-token-change-me}
+      FORGE_URL: http://forge:8000
+      REGISTRY_URL: http://registry:8000
+    ports:
+      - "127.0.0.1:${LAB_PORT:-48080}:8000"
+    depends_on:
+      forge: { condition: service_healthy }
+      registry: { condition: service_healthy }
+
+networks:
+  labnet: {}

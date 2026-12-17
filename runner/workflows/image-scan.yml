@@ -1,0 +1,7 @@
+name: image-scan
+on: push
+jobs:
+  scan:
+    steps:
+      - name: Scan with the container image
+        image: demo-org/scan-tool:0.9.1

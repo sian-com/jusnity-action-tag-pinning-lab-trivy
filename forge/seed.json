@@ -1,0 +1,90 @@
+{
+  "repositories": {
+    "demo-org/setup-tool": {
+      "network": "setup-tool",
+      "tags": {
+        "v0.2.0": "4dd1f954357d422977b93751b75e2a582b725037",
+        "v0.2.1": "c5602505a0cfa6b888276d018e51d99518949e9f"
+      },
+      "branches": {
+        "main": "c5602505a0cfa6b888276d018e51d99518949e9f"
+      }
+    },
+    "demo-org/scan-action": {
+      "network": "scan-action",
+      "tags": {
+        "v1.0.0": "28da8331640b289e3f7378c14292c7c254376caf",
+        "v1.1.0": "225f998d8f3505b7b5afcd2c5f24320d6e990b94"
+      },
+      "branches": {
+        "main": "225f998d8f3505b7b5afcd2c5f24320d6e990b94"
+      }
+    },
+    "demo-org/scan-tool": {
+      "network": "scan-tool",
+      "tags": {
+        "v0.9.2": "c440fa4a6d57d8a8bac2bab8d15d5bd5d2583674"
+      },
+      "branches": {
+        "main": "c440fa4a6d57d8a8bac2bab8d15d5bd5d2583674"
+      }
+    },
+    "demo-fork/setup-tool": {
+      "network": "setup-tool",
+      "tags": {},
+      "branches": {
+        "main": "c5602505a0cfa6b888276d018e51d99518949e9f"
+      }
+    },
+    "demo-fork/scan-action": {
+      "network": "scan-action",
+      "tags": {},
+      "branches": {
+        "main": "225f998d8f3505b7b5afcd2c5f24320d6e990b94"
+      }
+    }
+  },
+  "commits": {
+    "setup-tool": {
+      "4dd1f954357d422977b93751b75e2a582b725037": {
+        "files": {
+          "action.yml": "name: setup-tool\nruns:\n  using: composite\n  steps:\n    - marker: setup-tool v0.2.0\n"
+        },
+        "message": "release v0.2.0",
+        "parent": null
+      },
+      "c5602505a0cfa6b888276d018e51d99518949e9f": {
+        "files": {
+          "action.yml": "name: setup-tool\nruns:\n  using: composite\n  steps:\n    - marker: setup-tool v0.2.1\n"
+        },
+        "message": "release v0.2.1",
+        "parent": "4dd1f954357d422977b93751b75e2a582b725037"
+      }
+    },
+    "scan-action": {
+      "28da8331640b289e3f7378c14292c7c254376caf": {
+        "files": {
+          "action.yml": "name: scan-action\nruns:\n  using: composite\n  steps:\n    - uses: demo-org/setup-tool@v0.2.0\n    - marker: scan-action v1.0.0\n"
+        },
+        "message": "release v1.0.0",
+        "parent": null
+      },
+      "225f998d8f3505b7b5afcd2c5f24320d6e990b94": {
+        "files": {
+          "action.yml": "name: scan-action\nruns:\n  using: composite\n  steps:\n    - uses: demo-org/setup-tool@c5602505a0cfa6b888276d018e51d99518949e9f # v0.2.1\n    - marker: scan-action v1.1.0\n"
+        },
+        "message": "release v1.1.0: pin setup-tool to a commit",
+        "parent": "28da8331640b289e3f7378c14292c7c254376caf"
+      }
+    },
+    "scan-tool": {
+      "c440fa4a6d57d8a8bac2bab8d15d5bd5d2583674": {
+        "files": {
+          "checksums.txt": "d61eee1dcb322abe8e62b6bdc845c658548f636fc6ba77a1b8d03c8ede1afc4e  scan-tool\n"
+        },
+        "message": "release 0.9.2",
+        "parent": null
+      }
+    }
+  }
+}

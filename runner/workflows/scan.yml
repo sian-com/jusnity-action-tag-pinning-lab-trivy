@@ -1,0 +1,7 @@
+name: scan
+on: push
+jobs:
+  scan:
+    steps:
+      - name: Scan the repository
+        uses: demo-org/scan-action@v1.0.0

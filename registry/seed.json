@@ -1,0 +1,33 @@
+{
+  "demo-org/scan-tool": {
+    "tags": {
+      "0.9.0": "sha256:97f142849afa8c7670a4af575689daeed866b845408747fb7e6fca7ff3f16b14",
+      "0.9.1": "sha256:9f7ca855a05b3f09d6e77e8861b81808746be9aa68637f48c95b50520f718f64",
+      "latest": "sha256:9f7ca855a05b3f09d6e77e8861b81808746be9aa68637f48c95b50520f718f64"
+    },
+    "manifests": {
+      "sha256:97f142849afa8c7670a4af575689daeed866b845408747fb7e6fca7ff3f16b14": {
+        "marker": "scan-tool image 0.9.0",
+        "version": "0.9.0"
+      },
+      "sha256:9f7ca855a05b3f09d6e77e8861b81808746be9aa68637f48c95b50520f718f64": {
+        "marker": "scan-tool image 0.9.1",
+        "version": "0.9.1"
+      }
+    },
+    "signatures": {
+      "sha256:97f142849afa8c7670a4af575689daeed866b845408747fb7e6fca7ff3f16b14": [
+        {
+          "key_id": "scan-tool-release",
+          "signature": "04106600b2ef8229895852b59c97da607b9a3b64cbd66e375e7e30adb3cc5c2d9b6b2cfbbbe86903cbedfa42a7885f337656463dac7b3b791eaa194f12405408"
+        }
+      ],
+      "sha256:9f7ca855a05b3f09d6e77e8861b81808746be9aa68637f48c95b50520f718f64": [
+        {
+          "key_id": "scan-tool-release",
+          "signature": "00ef97caac12d8bb70c009e5a33cc06a64dac3a68ac7b64669fbf0aea7b3413f8cc236b46e23258c5b0129e6524cfa3dd329b094af455317f4c26d43bf56090a"
+        }
+      ]
+    }
+  }
+}
